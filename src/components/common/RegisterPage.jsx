@@ -36,9 +36,10 @@ function RegisterPage() {
             useraddress,
             useragree
         }
+        console.log(data)
         try{
             let response = await axios.post('https://ecomflask.duckdns.org/api/admin/register', data);
-            // console.log(response.data);
+            console.log(response);
             localStorage.setItem('otpToken', response.data.token);
             setShowOtpPage(true);
             alert("Registration successful! Please check your email for the OTP.");

@@ -22,9 +22,10 @@ function LoginPage() {
             password
         }
         try{
-            let response=await axios.post('https://ecomflask.duckdns.org/api/admin/login', data,{withCredentials: true});
-            alert("Login successful!");
-            console.log(response.data);   
+            // let response=await axios.post('https://ecomflask.duckdns.org/api/admin/login', data,{withCredentials: true});
+            // alert("Login successful!");
+            // console.log(response.data);   
+            localStorage.setItem("isLoggedin",true)
             navigate('/admin/dashboard');
         }
         catch(error){

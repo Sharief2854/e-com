@@ -1,9 +1,12 @@
 import axios from 'axios';
 import React, { useState } from 'react'
+import { useNavigate } from 'react-router-dom';
 
 function OtpPage() {
     const[otp, setOtp] = useState("");
     const[loading, setLoading] = useState(false);
+
+    let navigate=useNavigate();
     async function handleSubmit(event) {
         event.preventDefault();
         setLoading(true);
@@ -22,6 +25,8 @@ function OtpPage() {
         try{
             await axios.post('https://ecomflask.duckdns.org/api/admin/verify-otp', data)
             alert("OTP verified successfully!");
+            navigate("/login")
+
         }
         catch(error){
             alert(error.response.data.message);

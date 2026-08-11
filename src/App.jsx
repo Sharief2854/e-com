@@ -11,6 +11,7 @@ import AdminProducts from './components/admin/AdminProducts'
 import AdminAddForm from './components/admin/AdminAddForm'
 import AdminEditForm from './components/admin/AdminEditForm'
 import AdminProfile from './components/admin/AdminProfile'
+import ProtectedRoutes from './ProtectedRoutes'
 
 function App() {
   return (
@@ -22,7 +23,7 @@ function App() {
               <Route path="/register" element={<RegisterPage/>} />
               <Route path="/login" element={<LoginPage/>} />
             </Route>
-            <Route path="/admin/dashboard" element={<AdminDashboard/>}>
+            <Route path="/admin/dashboard" element={<ProtectedRoutes><AdminDashboard/></ProtectedRoutes>}>
               <Route index element={<AdminHome/>} />
               <Route path="/admin/dashboard/form" element={<AdminAddForm/>} />
               <Route path="/admin/dashboard/edit/:id" element={<AdminEditForm/>} />
